@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ксюша, с 14 февраля 💌</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- 
+      ИНСТРУКЦИЯ ПО ВСТАВКЕ ФОТО:
+      Чтобы добавить фото на каждую страницу, замени пустой src="" на путь к фото.
+      Например: src="photos/memories.jpg" или src="https://example.com/photo.jpg"
+      Фото должны быть в папке проекта или доступны по ссылке.
+      ID фото: photo-memories, photo-message, photo-secret, photo-jar, photo-date, photo-game, photo-quiz, photo-final
+    -->
+  </head>
+  <body>
+    <div class="background-hearts" id="background-hearts"></div>
+
+    <main class="card">
+      <header class="card__header">
+        <p class="card__date">14 февраля</p>
+        <h1 class="card__title">Ксюша, это для тебя</h1>
+        <p class="card__subtitle">
+          Небольшой сайт, написанный специально для одной самой особенной девочки 💖
+        </p>
+        <div class="progress" aria-label="Прогресс" role="status">
+          <div class="progress__bar" id="progress-bar"></div>
+        </div>
+        <p class="progress__label" id="progress-label">Шаг 1 из 7</p>
+      </header>
+
+      <section class="card__section card__section--center" id="intro-section">
+        <p class="card__question">
+          Хочешь пройти маленькое тёплое путешествие?
+        </p>
+        <button class="btn btn--primary" id="start-journey">
+          Да, конечно 💕
+        </button>
+      </section>
+
+      <section class="card__section card__section--hidden" id="memories-section">
+        <h2 class="card__section-title">3 причины, почему ты для меня особенная</h2>
+        <div class="photo-frame">
+          <img src="1.jpg" alt="Наше фото" class="photo-frame__img" id="photo-memories" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 💕</div>
+        </div>
+        <div class="hearts-grid">
+          <button class="heart-card" data-message="Рядом с тобой даже самый обычный день становится тёплым и особенным.">
+            <span class="heart-card__icon">❤️</span>
+            <span class="heart-card__label">Твоя улыбка</span>
+          </button>
+          <button class="heart-card" data-message="Ты умеешь поддержать, понять и просто быть рядом — и это бесценно.">
+            <span class="heart-card__icon">💗</span>
+            <span class="heart-card__label">Твоё сердце</span>
+          </button>
+          <button class="heart-card" data-message="С тобой хочется мечтать, планировать и верить, что впереди только лучшее.">
+            <span class="heart-card__icon">💞</span>
+            <span class="heart-card__label">Ты и я</span>
+          </button>
+        </div>
+        <p class="card__hint">Нажми на сердечко, чтобы прочитать маленькое послание.</p>
+        <div class="actions actions--right">
+          <button class="btn btn--secondary" id="to-message">Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="message-section">
+        <h2 class="card__section-title">Небольшое письмо для тебя</h2>
+        <div class="photo-frame">
+          <img src="2.jpg" alt="Наше фото" class="photo-frame__img" id="photo-message" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 💌</div>
+        </div>
+        <p class="card__text">
+          Ксюша, спасибо, что ты есть в моей жизни. За смех, за тишину, за моменты,
+          которые понятны только нам двоим. За то, как ты смотришь, как говоришь, как
+          просто молчишь рядом — и от этого становится спокойнее.
+        </p>
+        <p class="card__text">
+          Я не всегда идеально могу выразить это словами, но очень хочу, чтобы ты
+          знала: ты важна, ты ценная, и я невероятно дорожу тобой. Пусть у тебя
+          будет как можно больше поводов улыбаться — и я очень хочу быть одним из них.
+        </p>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-memories">← Назад</button>
+          <button class="btn btn--primary" id="to-secret">Дальше 💌</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="secret-section">
+        <h2 class="card__section-title">Секретная дверца</h2>
+        <div class="photo-frame">
+          <img src="3.jpg" alt="Наше фото" class="photo-frame__img" id="photo-secret" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 🔐</div>
+        </div>
+        <p class="card__text">
+          Чтобы открыть следующую страничку, введи слово, которое точно знает только Ксюша 🙂
+        </p>
+        <div class="field">
+          <label class="field__label" for="secret-input">Секретное слово</label>
+          <input
+            class="input"
+            id="secret-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="Например, твоё имя…"
+          />
+          <button class="btn btn--primary" id="secret-check">Открыть</button>
+          <p class="field__hint" id="secret-hint"></p>
+        </div>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-message">← Назад</button>
+          <button class="btn btn--secondary" id="to-jar" disabled>Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="jar-section">
+        <h2 class="card__section-title">Баночка комплиментов</h2>
+        <div class="photo-frame">
+          <img src="4.jpg" alt="Наше фото" class="photo-frame__img" id="photo-jar" />
+          <div class="photo-frame__placeholder">Вставь сюда фото ✨</div>
+        </div>
+        <p class="card__text">
+          Достань записочку. Можно несколько раз — это не ограничено.
+        </p>
+        <div class="jar">
+          <button class="btn btn--primary" id="jar-pick">Достать записку ✨</button>
+          <div class="note" id="jar-note" aria-live="polite"></div>
+        </div>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-secret">← Назад</button>
+          <button class="btn btn--secondary" id="to-date">Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="date-section">
+        <h2 class="card__section-title">Соберём мини‑свидание</h2>
+        <div class="photo-frame">
+          <img src="5.jpg" alt="Наше фото" class="photo-frame__img" id="photo-date" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 💗</div>
+        </div>
+        <p class="card__text">Выбирай то, что тебе по душе — я за любой вариант 💗</p>
+        <div class="chips" id="date-choices">
+          <button class="chip" data-kind="Прогулка">Прогулка</button>
+          <button class="chip" data-kind="Кино">Кино</button>
+          <button class="chip" data-kind="Кафе">Кафе</button>
+          <button class="chip" data-kind="Домашний вечер">Домашний вечер</button>
+        </div>
+        <div class="chips chips--small" id="time-choices">
+          <button class="chip chip--small" data-time="днём">Днём</button>
+          <button class="chip chip--small" data-time="вечером">Вечером</button>
+          <button class="chip chip--small" data-time="когда захочешь">Когда захочешь</button>
+        </div>
+        <div class="summary" id="date-summary">Выбери вариант — и я соберу его в одну строчку.</div>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-jar">← Назад</button>
+          <button class="btn btn--secondary" id="to-game">Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="game-section">
+        <h2 class="card__section-title">Мини‑игра: поймай сердечки</h2>
+        <div class="photo-frame">
+          <img src="6.jpg" alt="Наше фото" class="photo-frame__img" id="photo-game" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 🎮</div>
+        </div>
+        <p class="card__text">
+          Нажми «Старт» и лови сердечки кликами. У тебя 10 секунд.
+        </p>
+        <div class="game">
+          <div class="game__top">
+            <button class="btn btn--primary" id="game-start">Старт</button>
+            <div class="game__score">
+              Поймано: <span id="game-score">0</span>
+            </div>
+            <div class="game__timer">
+              Время: <span id="game-time">10</span>с
+            </div>
+          </div>
+          <div class="game__field" id="game-field" aria-label="Поле игры"></div>
+          <p class="game__result" id="game-result"></p>
+        </div>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-date">← Назад</button>
+          <button class="btn btn--secondary" id="to-quiz">Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="quiz-section">
+        <h2 class="card__section-title">Вопрос только для Ксюши</h2>
+        <div class="photo-frame">
+          <img src="7.jpg" alt="Наше фото" class="photo-frame__img" id="photo-quiz" />
+          <div class="photo-frame__placeholder">Вставь сюда фото 💝</div>
+        </div>
+        <p class="card__text card__text--center">Как сильно я тебя люблю?</p>
+        <div class="quiz-options">
+          <button class="quiz-option">Немного</button>
+          <button class="quiz-option">Сильно</button>
+          <button class="quiz-option quiz-option--correct">Бесконечно ♾️</button>
+        </div>
+        <p class="quiz-result" id="quiz-result"></p>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="back-to-game">← Назад</button>
+          <button class="btn btn--secondary" id="to-final" disabled>Дальше →</button>
+        </div>
+      </section>
+
+      <section class="card__section card__section--hidden" id="final-section">
+        <h2 class="card__section-title">И напоследок</h2>
+        <div class="photo-frame photo-frame--large">
+          <img src="8.jpg" alt="Наше фото" class="photo-frame__img" id="photo-final" />
+          <div class="photo-frame__placeholder">Вставь сюда финальное фото 💘</div>
+        </div>
+        <p class="card__text card__text--center">
+          Где бы мы ни были, что бы ни происходило вокруг — знай, что в этом мире
+          есть человек, который думает о тебе с теплом и нежностью.
+        </p>
+        <p class="card__signature">
+          Твой Валера 💘
+        </p>
+      </section>
+
+      <footer class="card__footer">
+        <button class="btn btn--secondary" id="restart">
+          Посмотреть ещё раз
+        </button>
+      </footer>
+    </main>
+
+    <div class="modal" id="heart-modal">
+      <div class="modal__content">
+        <button class="modal__close" id="modal-close" aria-label="Закрыть">×</button>
+        <p class="modal__text" id="modal-text"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
